@@ -95,23 +95,23 @@
   </footer>
 
   <script src="js/config.js"></script>
+  <script src="js/demo.js"></script>
   <script>
-    // Подгрузка превью курсов с API (если backend запущен)
+    // Превью курсов: берём с API, а если сервер недоступен — из демо-данных
+    function renderPreview(list) {
+      const box = document.getElementById("coursesPreview");
+      box.innerHTML = "";
+      list.slice(0, 6).forEach(c => {
+        const el = document.createElement("div");
+        el.className = "card";
+        el.innerHTML = `<div class="ic">🛡️</div><h3>${c.title}</h3><p>${c.description}</p>`;
+        box.appendChild(el);
+      });
+    }
     fetch(API_BASE + "/api/courses")
       .then(r => r.json())
-      .then(list => {
-        const box = document.getElementById("coursesPreview");
-        list.slice(0, 6).forEach(c => {
-          const el = document.createElement("div");
-          el.className = "card";
-          el.innerHTML = `<div class="ic">🛡️</div><h3>${c.title}</h3><p>${c.description}</p>`;
-          box.appendChild(el);
-        });
-      })
-      .catch(() => {
-        document.getElementById("coursesPreview").innerHTML =
-          '<p style="grid-column:1/-1;text-align:center;color:var(--muted)">Запустите backend, чтобы увидеть курсы из API.</p>';
-      });
+      .then(renderPreview)
+      .catch(() => renderPreview(DEMO_COURSES));
   </script>
 </body>
 </html>

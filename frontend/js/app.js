@@ -9,15 +9,38 @@ const store = {
   clear() { localStorage.removeItem("ks_token"); localStorage.removeItem("ks_name"); },
 };
 
+let USE_DEMO = false; // включается автоматически, если backend недоступен
+
 async function api(path, { method = "GET", body = null, auth = false } = {}) {
+  // Демо-режим: работаем без сервера (например, на GitHub Pages)
+  if (USE_DEMO) return demoHandle(path, { method, body });
   const headers = { "Content-Type": "application/json" };
   if (auth && store.token) headers["Authorization"] = "Bearer " + store.token;
-  const res = await fetch(API_BASE + path, {
-    method, headers, body: body ? JSON.stringify(body) : null,
-  });
-  const data = await res.json().catch(() => ({}));
-  if (!res.ok) throw new Error(data.detail || "Ошибка запроса");
-  return data;
+  try {
+    const res = await fetch(API_BASE + path, {
+      method, headers, body: body ? JSON.stringify(body) : null,
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(data.detail || "Ошибка запроса");
+    return data;
+  } catch (e) {
+    // Сервер не отвечает -> переключаемся на демо-режим
+    if (e instanceof TypeError) {
+      USE_DEMO = true;
+      showDemoBanner();
+      return demoHandle(path, { method, body });
+    }
+    throw e;
+  }
+}
+
+function showDemoBanner() {
+  if (document.getElementById("demoBanner")) return;
+  const b = document.createElement("div");
+  b.id = "demoBanner";
+  b.textContent = "Демо-режим: платформа работает без сервера, данные хранятся локально в браузере.";
+  b.style.cssText = "background:#2e86c1;color:#fff;text-align:center;padding:8px;font-size:14px";
+  document.body.prepend(b);
 }
 
 function renderNav() {
