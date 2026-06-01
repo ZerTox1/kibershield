@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>КиберЩит — обучающая платформа по информационной безопасности</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="nav">
+    <div class="nav-inner">
+      <div class="logo">
+        <svg class="shield" viewBox="0 0 30 34" fill="none">
+          <path d="M15 1 28 6v10c0 9-6 14-13 17C8 30 2 25 2 16V6L15 1Z" fill="#2e86c1"/>
+          <path d="M10 17l4 4 7-8" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        КиберЩит
+      </div>
+      <nav class="nav-links">
+        <a href="#features">Возможности</a>
+        <a href="#courses">Курсы</a>
+        <a href="#pricing">Тарифы</a>
+        <a href="app.html">Войти</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <h1>Обучаем сотрудников <span class="grad">информационной безопасности</span></h1>
+      <p>Платформа «КиберЩит» снижает риск утечек данных из-за человеческого фактора.
+         Готовые курсы, тесты и аналитика — соответствие 152-ФЗ и требованиям ФСТЭК.</p>
+      <div class="cta">
+        <a href="app.html" class="btn">Начать обучение</a>
+        <a href="#features" class="btn ghost">Узнать больше</a>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="container stats">
+      <div class="stat"><div class="num">80%</div><div class="lbl">утечек — из-за людей</div></div>
+      <div class="stat"><div class="num">10</div><div class="lbl">готовых курсов</div></div>
+      <div class="stat"><div class="num">1000+</div><div class="lbl">пользователей</div></div>
+      <div class="stat"><div class="num">152-ФЗ</div><div class="lbl">соответствие</div></div>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="container">
+      <h2 class="section-title">Возможности платформы</h2>
+      <p class="section-sub">Всё для системного обучения сотрудников основам ИБ</p>
+      <div class="grid cols-3">
+        <div class="card"><div class="ic">📚</div><h3>Библиотека курсов</h3><p>10 курсов по ключевым темам: фишинг, пароли, ПДн, социальная инженерия и др.</p></div>
+        <div class="card"><div class="ic">✅</div><h3>Тестирование</h3><p>Тесты после каждого курса с автоматической проверкой и начислением баллов.</p></div>
+        <div class="card"><div class="ic">🎓</div><h3>Сертификаты</h3><p>Автоматическая выдача сертификата за пройденный курс.</p></div>
+        <div class="card"><div class="ic">📊</div><h3>Аналитика</h3><p>Админ-панель работодателя: прогресс сотрудников и отчётность.</p></div>
+        <div class="card"><div class="ic">🔒</div><h3>Защищённость</h3><p>Шифрование данных и защита от уязвимостей по OWASP Top-10.</p></div>
+        <div class="card"><div class="ic">📱</div><h3>Адаптивность</h3><p>Удобный интерфейс на ПК, планшетах и смартфонах.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="courses" style="background:var(--bg2)">
+    <div class="container">
+      <h2 class="section-title">Наши курсы</h2>
+      <p class="section-sub">Подгружаются с реального API платформы</p>
+      <div id="coursesPreview" class="grid cols-3"></div>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <div class="container">
+      <h2 class="section-title">Тарифы</h2>
+      <p class="section-sub">Подписка B2B — оплата за сотрудника в месяц</p>
+      <div class="grid cols-3">
+        <div class="card price"><h3>Старт</h3><div class="amount">300 ₽</div><p>за сотрудника / мес</p>
+          <ul><li>до 50 сотрудников</li><li>все курсы</li><li>базовая аналитика</li></ul>
+          <a href="app.html" class="btn block">Выбрать</a></div>
+        <div class="card price featured"><h3>Бизнес</h3><div class="amount">250 ₽</div><p>за сотрудника / мес</p>
+          <ul><li>до 200 сотрудников</li><li>все курсы</li><li>расширенная аналитика</li></ul>
+          <a href="app.html" class="btn block">Выбрать</a></div>
+        <div class="card price"><h3>Корпоратив</h3><div class="amount">по запросу</div><p>безлимит</p>
+          <ul><li>без ограничений</li><li>интеграции</li><li>поддержка 24/7</li></ul>
+          <a href="app.html" class="btn block">Связаться</a></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p>© 2026 КиберЩит — обучающая платформа по информационной безопасности.</p>
+      <p style="margin-top:6px">Учебный проект • Хафизуллин К., Рогожин Н., Абулхасов А.</p>
+    </div>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script>
+    // Подгрузка превью курсов с API (если backend запущен)
+    fetch(API_BASE + "/api/courses")
+      .then(r => r.json())
+      .then(list => {
+        const box = document.getElementById("coursesPreview");
+        list.slice(0, 6).forEach(c => {
+          const el = document.createElement("div");
+          el.className = "card";
+          el.innerHTML = `<div class="ic">🛡️</div><h3>${c.title}</h3><p>${c.description}</p>`;
+          box.appendChild(el);
+        });
+      })
+      .catch(() => {
+        document.getElementById("coursesPreview").innerHTML =
+          '<p style="grid-column:1/-1;text-align:center;color:var(--muted)">Запустите backend, чтобы увидеть курсы из API.</p>';
+      });
+  </script>
+</body>
+</html>
